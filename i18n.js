@@ -81,7 +81,7 @@ window.i18n = (() => {
     otherContributions: '<span aria-hidden="true">◉</span> 其他貢獻',
     llamaindex: '錯誤修正與功能改進',
     textToVrma: '新增 Claude API 支援',
-    dataset: '碩士期間建立並公開的車輛重識別資料集',
+    dataset: '碩士期間主導製作的車輛重識別資料集',
     viewDataset: '查看資料集',
 
     experience: '<span aria-hidden="true">▣</span> 經歷',
