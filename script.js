@@ -50,9 +50,83 @@ interactiveMedia.forEach((media, index) => {
   });
 });
 
+// One shared full-screen viewer. It always shows a deck's front card, and its
+// arrows rotate the deck itself, so closing it leaves the page on the image
+// you were last looking at.
+const { t } = window.i18n;
+
+const lightbox = (() => {
+  const dialog = document.createElement('dialog');
+  dialog.className = 'lightbox';
+  dialog.innerHTML = `
+    <img alt="">
+    <button type="button" class="lightbox-close">×</button>
+    <button type="button" class="lightbox-prev"><span aria-hidden="true">←</span></button>
+    <button type="button" class="lightbox-next"><span aria-hidden="true">→</span></button>
+    <span class="lightbox-counter"></span>`;
+  document.body.append(dialog);
+  const image = dialog.querySelector('img');
+  const counter = dialog.querySelector('.lightbox-counter');
+  let current = null; // the deck API being viewed
+
+  // The largest candidate in the WebP srcset, else the <img> fallback.
+  const fullSource = card => {
+    const source = card.querySelector('source');
+    const candidates = source ? source.srcset.split(',').map(entry => entry.trim().split(/\s+/)[0]) : [];
+    return candidates[candidates.length - 1] || card.querySelector('img').src;
+  };
+  function render() {
+    const card = current.front();
+    const img = card.querySelector('img');
+    image.src = fullSource(card);
+    image.alt = img.alt;
+    counter.textContent = current.position();
+  }
+  function step(direction) {
+    current.step(direction);
+    render();
+  }
+  function label() {
+    dialog.setAttribute('aria-label', t('viewer'));
+    dialog.querySelector('.lightbox-close').setAttribute('aria-label', t('close'));
+    dialog.querySelector('.lightbox-prev').setAttribute('aria-label', t('previous'));
+    dialog.querySelector('.lightbox-next').setAttribute('aria-label', t('next'));
+  }
+  label();
+  addEventListener('langchange', () => {
+    label();
+    if (current) render(); // picks up the image's translated alt
+  });
+
+  dialog.querySelector('.lightbox-close').addEventListener('click', () => dialog.close());
+  dialog.querySelector('.lightbox-prev').addEventListener('click', () => step(-1));
+  dialog.querySelector('.lightbox-next').addEventListener('click', () => step(1));
+  // A click on the backdrop (the dialog itself, not its contents) closes it.
+  dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+  dialog.addEventListener('keydown', event => {
+    if (event.key === 'ArrowRight') step(1);
+    else if (event.key === 'ArrowLeft') step(-1);
+  });
+  dialog.addEventListener('close', () => {
+    document.documentElement.classList.remove('lightbox-open');
+    current.front().focus();
+    current = null;
+  });
+
+  return {
+    open(deckApi) {
+      current = deckApi;
+      render();
+      document.documentElement.classList.add('lightbox-open');
+      dialog.showModal();
+    }
+  };
+})();
+
 // A project's screenshots are a deck: clicking a card behind the front one
-// rotates it forward. The image itself is never a link — an accidental click
-// on a screenshot must never navigate away.
+// rotates it forward, and clicking the front one opens it full screen. The
+// image itself is never a link — an accidental click on a screenshot must
+// never navigate away.
 document.querySelectorAll('.deck').forEach(deck => {
   const cards = Array.from(deck.querySelectorAll('.deck-card'));
   if (cards.length < 2) return;
@@ -64,27 +138,36 @@ document.querySelectorAll('.deck').forEach(deck => {
   counter.className = 'deck-counter';
   deck.append(counter);
 
+  // Picking a card out of the fan is fiddly with many cards, so a plain
+  // "next" button steps through them in order and wraps back to the first.
+  const next = document.createElement('button');
+  next.type = 'button';
+  next.className = 'deck-next';
+  next.innerHTML = '<span aria-hidden="true">→</span>';
+  deck.append(next);
+
   const pad = value => String(value).padStart(2, '0');
-  const label = card => card.querySelector('img').alt || 'project screenshot';
+  const label = card => card.querySelector('img').alt || t('screenshot');
   let order = cards.slice(); // order[0] is whichever card is currently in front
 
   function paint() {
+    next.setAttribute('aria-label', t('next'));
     order.forEach((card, depth) => {
       const number = cards.indexOf(card) + 1;
       card.style.setProperty('--i', depth);
       card.toggleAttribute('data-front', depth === 0);
       // Only the cards you can actually act on are focusable controls.
       if (depth === 0) {
-        card.removeAttribute('role');
-        card.removeAttribute('aria-label');
-        card.setAttribute('tabindex', '-1');
+        card.setAttribute('role', 'button');
+        card.setAttribute('tabindex', '0');
+        card.setAttribute('aria-label', t('fullScreen', { label: label(card) }));
       } else {
         card.setAttribute('role', 'button');
         card.setAttribute('tabindex', '0');
-        card.setAttribute('aria-label', `Bring image ${number} of ${cards.length} to the front: ${label(card)}`);
+        card.setAttribute('aria-label', t('bringForward', { number, total: cards.length, label: label(card) }));
       }
     });
-    counter.textContent = `${pad(cards.indexOf(order[0]) + 1)} / ${pad(cards.length)}`;
+    counter.textContent = api.position();
   }
 
   function bringToFront(card) {
@@ -94,19 +177,36 @@ document.querySelectorAll('.deck').forEach(deck => {
     paint();
   }
 
+  // order is always a rotation of cards, so its neighbours are the next and
+  // previous images, wrapping at either end.
+  const api = {
+    front: () => order[0],
+    position: () => `${pad(cards.indexOf(order[0]) + 1)} / ${pad(cards.length)}`,
+    step: direction => bringToFront(order[direction > 0 ? 1 : order.length - 1])
+  };
+
+  next.addEventListener('click', event => {
+    event.stopPropagation();
+    api.step(1);
+  });
+
   deck.addEventListener('click', event => {
     const card = event.target.closest('.deck-card');
-    if (card) bringToFront(card);
+    if (!card) return;
+    if (card === order[0]) lightbox.open(api);
+    else bringToFront(card);
   });
   deck.addEventListener('keydown', event => {
     if (event.key !== 'Enter' && event.key !== ' ') return;
     const card = event.target.closest('.deck-card');
-    if (!card || card === order[0]) return;
+    if (!card) return;
     event.preventDefault();
+    if (card === order[0]) { lightbox.open(api); return; }
     bringToFront(card);
     card.focus();
   });
 
+  addEventListener('langchange', paint);
   paint();
 });
 
