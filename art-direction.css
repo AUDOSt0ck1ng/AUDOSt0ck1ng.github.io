@@ -6,6 +6,18 @@ body { background:var(--bg); font-weight:400; }
 .site-header { height:88px; padding-inline:max(5.2vw,calc((100vw - 1320px)/2)); gap:64px; }
 .monogram { font-family:var(--sans); font-weight:300; letter-spacing:-4px; font-size:31px; padding-right:4px; }
 .site-header nav { gap:30px; font-size:12px; }
+/* Language switch: the header's last grid column on desktop, beside the menu
+   button on narrow screens. It shows the language you would switch *to*. */
+.lang-toggle { justify-self:end; min-width:44px; height:30px; padding:0 11px; cursor:pointer;
+  border:1px solid #3a4852; border-radius:4px; background:#0c151bcc; color:#c9d2d8;
+  font:500 12px/1 var(--sans); letter-spacing:.06em; transition:border-color .2s, color .2s, background .2s; }
+.lang-toggle:hover { border-color:#8a9aa5; color:#fff; background:#13202a; }
+.lang-toggle:focus-visible { outline-offset:3px; }
+/* DM Sans, DM Mono and Chakra Petch carry no CJK glyphs, so give Chinese a
+   proper Traditional Chinese face instead of whatever the browser picks. */
+:root:lang(zh) { --sans:"DM Sans","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --display:"Chakra Petch","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  --mono:"DM Mono","Noto Sans TC","PingFang TC","Microsoft JhengHei",monospace; }
 .hero { height:680px; min-height:0; max-height:none; padding:132px max(5.2vw,calc((100vw - 1320px)/2)) 88px; background:#080e12; isolation:isolate; }
 .hero-copy { width:58%; max-width:700px; }
 .hero h1 { font-size:clamp(46px,4.8vw,72px); font-weight:600; line-height:1.1;
@@ -55,6 +67,17 @@ body { background:var(--bg); font-weight:400; }
 .tags li,.vertical-tags li { border:1px solid #253038; background:#111b21; border-radius:4px; padding:5px 9px; font-size:11px; color:#b8c2c8; }
 .project-shot { grid-area:shot; margin:0; border-color:#3c4a54; border-radius:7px;
   box-shadow:0 22px 65px #0005; width:100%; max-width:none; justify-self:stretch; }
+/* Wide featured project: landscape screenshots read better at full width, so
+   the title sits above the shot and the description below it. The doubled
+   class outranks the single-column .featured rules in the media queries. */
+.featured.featured-wide { grid-template-columns:minmax(0,1fr);
+  grid-template-areas:"idx" "head" "shot" "body"; align-items:start; }
+.featured-wide .project-head { grid-area:head; }
+.featured-wide .project-head .subtitle { max-width:none; margin-bottom:0; }
+.featured-wide .project-body { grid-area:body; }
+.featured-wide .project-body>p:first-child { margin-top:0; }
+.featured-wide .project-body>p { max-width:none; }
+.featured-wide .project-shot { max-width:none; justify-self:stretch; }
 .window-bar { height:31px; background:#10171c; font-size:8px; letter-spacing:.12em; }
 .window-bar b { font-weight:400; }
 .project-shot .deck-card img { width:100%; height:auto; max-height:800px; object-fit:cover; object-position:top center; opacity:1; filter:none; }
@@ -64,7 +87,9 @@ body { background:var(--bg); font-weight:400; }
    front); script.js rewrites it on click to rotate the deck. With a single
    card every offset below evaluates to zero, so a one-image group renders
    exactly like a plain screenshot. */
-.deck { --peek:32px; --count:1; position:relative; display:grid;
+/* The fan never grows past ~96px however many cards a deck holds, so a long
+   deck does not squeeze its front card; up to four cards keep the full 32px. */
+.deck { --count:1; --peek:clamp(12px, calc(96px / max(var(--count) - 1, 1)), 32px); position:relative; display:grid;
   padding-right:calc((var(--count) - 1) * var(--peek)); }
 .deck-card { grid-area:1/1; display:block; position:relative;
   z-index:calc(20 - var(--i,0));
@@ -85,6 +110,7 @@ body { background:var(--bg); font-weight:400; }
 .deck-card::after { content:""; position:absolute; inset:0; background:#070d11;
   opacity:calc(var(--i,0) * .3); transition:opacity .45s; pointer-events:none; }
 .deck.is-deck .deck-card:not([data-front]) { cursor:pointer; }
+.deck.is-deck .deck-card[data-front] { cursor:zoom-in; }
 .deck.is-deck .deck-card:not([data-front]):hover { transform:translateX(calc(var(--i,0) * var(--peek) + 9px)) scale(calc(1 - var(--i,0) * .018));
   outline-color:rgb(226 242 252 / .72);
   box-shadow:16px 0 30px -6px #000000ad, 0 0 22px -3px rgb(170 202 224 / .45); }
@@ -95,6 +121,14 @@ body { background:var(--bg); font-weight:400; }
   padding:4px 8px; border-radius:3px; background:#070d11e0; border:1px solid #ffffff1f;
   color:#c3ced6; font:9px/1 var(--mono); letter-spacing:.14em; font-variant-numeric:tabular-nums;
   pointer-events:none; }
+/* Sits on the front card's right edge, clear of the fanned cards behind it. */
+.deck-next { position:absolute; z-index:30; top:50%;
+  right:calc((var(--count) - 1) * var(--peek) + 10px); transform:translateY(-50%);
+  width:38px; height:38px; display:grid; place-items:center; padding:0; cursor:pointer;
+  border-radius:50%; background:#070d11d9; border:1px solid #ffffff2e;
+  color:#dbe3e8; font:16px/1 var(--sans); transition:background .2s, border-color .2s, transform .2s; }
+.deck-next:hover { background:#16222a; border-color:#ffffff66; transform:translateY(-50%) translateX(2px); }
+.deck-next:focus-visible { outline:2px solid #d5c4a2; outline-offset:3px; }
 /* The deck's own rim outline outranks the global focus ring, so restore it here. */
 .deck.is-deck .deck-card:focus-visible { outline:2px solid #d5c4a2; outline-offset:3px; }
 .other-projects { padding-block:16px 48px; background:none; border:0; }
@@ -115,6 +149,9 @@ body { background:var(--bg); font-weight:400; }
 .card-media { display:flex; flex-direction:column; gap:12px; }
 .card-media .deck-card img { width:100%; height:auto; max-height:none; object-fit:contain; border-radius:3px; opacity:1; filter:none; }
 [data-deck="avatar"] .deck-card img { aspect-ratio:1429/795; }
+/* Mixed 16:9 and wider shots: one box for all, wider ones pinned to the top
+   over the app's own background so no card sticks out below the front one. */
+[data-deck="localagent"] .deck-card img { aspect-ratio:16/9; object-fit:contain; object-position:top; background:#111419; }
 .vertical-tags { flex-direction:row; flex-wrap:wrap; gap:6px; margin:0; }
 /* Closed-source work still needs a resting line where a repo link would be. */
 .project-copy .band-label { margin-top:22px; }
@@ -191,6 +228,8 @@ footer { height:65px; padding-inline:5.2%; background:#070d11; border-top:1px so
 }
 @media(max-width:900px) {
   .site-header { display:flex; height:76px; padding-inline:5.2%; }
+  .lang-toggle { margin-left:auto; }
+  .site-header .menu-button { margin-left:8px; }
   .mobile-nav { inset:76px 0 auto; }
   .hero { align-items:center; padding-top:105px; padding-bottom:65px; }
   .wonderland { inset:auto 5.2% 65px auto; width:41.3%; height:56%; }
@@ -221,7 +260,7 @@ footer { height:65px; padding-inline:5.2%; background:#070d11; border-top:1px so
   .project-copy>p,.project-shot { max-width:none; }
   .project-shot { justify-self:stretch; }
   .project-shot .deck-card img { max-height:540px; }
-  .deck { --peek:22px; }
+  .deck { --peek:clamp(8px, calc(66px / max(var(--count) - 1, 1)), 22px); }
   .project-grid,.two-column { grid-template-columns:1fr; }
   .project-card { padding:15px; }
   .card-media .deck-card img { height:auto; }
@@ -259,3 +298,28 @@ footer { height:65px; padding-inline:5.2%; background:#070d11; border-top:1px so
 }
 
 @media(prefers-reduced-motion:reduce) { .deck-card { transition:none; } }
+
+/* ---- Full-screen screenshot viewer ------------------------------------ */
+.lightbox-open { overflow:hidden; }
+.lightbox { position:fixed; inset:0; width:100vw; height:100vh; max-width:none; max-height:none;
+  margin:0; padding:56px 72px; border:0; background:transparent; color:#dbe3e8; }
+.lightbox[open] { display:grid; place-items:center; }
+.lightbox::backdrop { background:#03070acc; backdrop-filter:blur(4px); }
+.lightbox img { display:block; max-width:calc(100vw - 144px); max-height:calc(100vh - 112px); width:auto; height:auto;
+  object-fit:contain; border-radius:4px; border:1px solid #ffffff1f; box-shadow:0 30px 90px #000a; }
+.lightbox button { position:absolute; display:grid; place-items:center; padding:0; cursor:pointer;
+  width:44px; height:44px; border-radius:50%; background:#070d11d9; border:1px solid #ffffff2e;
+  color:inherit; font:18px/1 var(--sans); transition:background .2s, border-color .2s; }
+.lightbox button:hover { background:#16222a; border-color:#ffffff66; }
+.lightbox button:focus-visible { outline:2px solid #d5c4a2; outline-offset:3px; }
+.lightbox-close { top:12px; right:14px; font-size:24px!important; }
+.lightbox-prev { left:14px; top:50%; transform:translateY(-50%); }
+.lightbox-next { right:14px; top:50%; transform:translateY(-50%); }
+.lightbox-counter { position:absolute; left:50%; bottom:16px; transform:translateX(-50%);
+  padding:5px 9px; border-radius:3px; background:#070d11e0; border:1px solid #ffffff1f;
+  color:#c3ced6; font:10px/1 var(--mono); letter-spacing:.14em; font-variant-numeric:tabular-nums; }
+@media(max-width:650px) {
+  .lightbox { padding:56px 10px 52px; }
+  .lightbox img { max-width:calc(100vw - 20px); max-height:calc(100vh - 108px); }
+  .lightbox-prev,.lightbox-next { top:auto; bottom:6px; transform:none; }
+}

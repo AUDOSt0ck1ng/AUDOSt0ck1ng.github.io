@@ -31,31 +31,32 @@
   <link rel="stylesheet" href="art-direction.css">
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
   <div class="scroll-progress" aria-hidden="true"><span></span></div>
 
   <header class="site-header">
-    <a class="monogram" href="#top" aria-label="Back to top">HC</a>
-    <nav aria-label="Primary navigation">
-      <a href="#work">Work</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
+    <a class="monogram" href="#top" aria-label="Back to top" data-i18n-aria="backToTop">HC</a>
+    <nav aria-label="Primary navigation" data-i18n-aria="navLabel">
+      <a href="#work" data-i18n="navWork">Work</a><a href="#experience" data-i18n="navExperience">Experience</a><a href="#contact" data-i18n="navContact">Contact</a>
     </nav>
-    <button class="menu-button" type="button" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span><span class="sr-only">Menu</span></button>
+    <button class="lang-toggle" type="button" lang="zh-Hant" aria-label="Switch to Traditional Chinese">中文</button>
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span><span class="sr-only" data-i18n="menu">Menu</span></button>
     <div class="mobile-nav" id="mobile-nav">
-      <a href="#work">Work</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
+      <a href="#work" data-i18n="navWork">Work</a><a href="#experience" data-i18n="navExperience">Experience</a><a href="#contact" data-i18n="navContact">Contact</a>
     </div>
   </header>
 
   <main id="main">
     <section class="hero" id="top">
       <div class="hero-copy">
-        <p class="eyebrow"><b>Hsu Heng-Cheng</b><span class="zh" lang="zh-Hant">許恒誠</span> / AI · BACKEND ENGINEER</p>
-        <h1>I build the systems<br>that <em>hold it together</em>.</h1>
-        <p class="lead">Agent orchestration, retrieval pipelines, and the backend that keeps an LLM demo standing up in production.</p>
+        <p class="eyebrow" data-i18n="heroEyebrow"><b>Hsu Heng-Cheng</b><span class="zh" lang="zh-Hant">許恒誠</span> / AI · BACKEND ENGINEER</p>
+        <h1 data-i18n="heroTitle">I build the systems<br>that <em>hold it together</em>.</h1>
+        <p class="lead" data-i18n="heroLead">Agent orchestration, retrieval pipelines, and the backend that keeps an LLM demo standing up in production.</p>
         <div class="actions">
-          <a class="button button-light" href="#work">View my work <span aria-hidden="true">→</span></a>
-          <a class="button" href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
+          <a class="button button-light" href="#work"><span data-i18n="viewWork">View my work</span> <span aria-hidden="true">→</span></a>
+          <a class="button" href="#contact"><span data-i18n="getInTouch">Get in touch</span> <span aria-hidden="true">↗</span></a>
         </div>
-        <p class="terminal" aria-label="Current direction"><span aria-hidden="true">&gt;</span> cat /info/AudoSt0ck1ng <a href="assets/hhc-resume.pdf" download="hhc-resume.pdf">hhc-resume.pdf</a> <b></b></p>
+        <p class="terminal" aria-label="Current direction" data-i18n-aria="currentDirection"><span aria-hidden="true">&gt;</span> cat /info/AudoSt0ck1ng <a href="assets/hhc-resume.pdf" download="hhc-resume.pdf">hhc-resume.pdf</a> <b></b></p>
       </div>
 
       <div class="wonderland" aria-hidden="true">
@@ -63,113 +64,115 @@
       </div>
     </section>
 
-    <section class="section featured" id="work">
+    <section class="section featured featured-wide" id="work">
       <div class="section-index reveal">01</div>
+      <div class="project-copy project-head reveal">
+        <h2>Local Agent Platform</h2>
+        <p class="subtitle" data-i18n="lapSubtitle">A local control plane that composes skills and MCP tools into versioned, permission-bounded agents.</p>
+      </div>
+      <figure class="project-shot reveal">
+        <div class="window-bar"><span></span><span></span><span></span><b>LOCAL AGENT / CONTROL PLANE</b></div>
+        <div class="deck" data-deck="localagent">
+          <div class="deck-card"><picture><source type="image/webp" srcset="assets/projects/lap05-960.webp 960w, assets/projects/lap05.webp 1919w" sizes="(max-width:650px) 88vw, min(90vw, 1320px)"><img src="assets/projects/lap05.jpg" alt="New conversation screen with an illustrated background and suggested prompts" data-i18n-alt="lapAlt5" width="1919" height="1079" loading="lazy" decoding="async"></picture></div>
+          <div class="deck-card"><picture><source type="image/webp" srcset="assets/projects/lap06-960.webp 960w, assets/projects/lap06.webp 1919w" sizes="(max-width:650px) 88vw, min(90vw, 1320px)"><img src="assets/projects/lap06.jpg" alt="All conversations in a grid, grouped by agent, with archiving" data-i18n-alt="lapAlt6" width="1919" height="1079" loading="lazy" decoding="async"></picture></div>
+          <div class="deck-card"><picture><source type="image/webp" srcset="assets/projects/lap07-960.webp 960w, assets/projects/lap07.webp 1919w" sizes="(max-width:650px) 88vw, min(90vw, 1320px)"><img src="assets/projects/lap07.jpg" alt="Agents grid showing runtime, version and side-effect level for each agent" data-i18n-alt="lapAlt7" width="1919" height="1079" loading="lazy" decoding="async"></picture></div>
+          <div class="deck-card"><picture><source type="image/webp" srcset="assets/projects/lap08-960.webp 960w, assets/projects/lap08.webp 1919w" sizes="(max-width:650px) 88vw, min(90vw, 1320px)"><img src="assets/projects/lap08.jpg" alt="Plugin and skill grid with capability and side-effect badges" data-i18n-alt="lapAlt8" width="1919" height="1079" loading="lazy" decoding="async"></picture></div>
+          <div class="deck-card"><picture><source type="image/webp" srcset="assets/projects/lap01-960.webp 960w, assets/projects/lap01.webp 1920w" sizes="(max-width:650px) 88vw, min(90vw, 1320px)"><img src="assets/projects/lap01.jpg" alt="Local Agent Platform home page with the agent picker" data-i18n-alt="lapAlt1" width="1915" height="899" loading="lazy" decoding="async"></picture></div>
+          <div class="deck-card"><picture><source type="image/webp" srcset="assets/projects/lap02-960.webp 960w, assets/projects/lap02.webp 1920w" sizes="(max-width:650px) 88vw, min(90vw, 1320px)"><img src="assets/projects/lap02.jpg" alt="Agents list with runtime, version and side-effect level" data-i18n-alt="lapAlt2" width="1888" height="896" loading="lazy" decoding="async"></picture></div>
+          <div class="deck-card"><picture><source type="image/webp" srcset="assets/projects/lap03-960.webp 960w, assets/projects/lap03.webp 1920w" sizes="(max-width:650px) 88vw, min(90vw, 1320px)"><img src="assets/projects/lap03.jpg" alt="Plugin and skill registry with versioned snapshots" data-i18n-alt="lapAlt3" width="1915" height="904" loading="lazy" decoding="async"></picture></div>
+          <div class="deck-card"><picture><source type="image/webp" srcset="assets/projects/lap04-960.webp 960w, assets/projects/lap04.webp 1920w" sizes="(max-width:650px) 88vw, min(90vw, 1320px)"><img src="assets/projects/lap04.jpg" alt="MCP server registry with local and remote servers" data-i18n-alt="lapAlt4" width="1918" height="909" loading="lazy" decoding="async"></picture></div>
+        </div>
+      </figure>
+      <div class="project-copy project-body reveal">
+        <p data-i18n="lapBody1">Agents are built from versioned skills and an MCP tool allowlist, and run on Claude Code or Codex. A Builder agent drafts skills and agents from plain language; nothing ships without review.</p>
+        <p class="terminal" data-i18n="lapFlow"><span aria-hidden="true">&gt;</span> skills + tool allowlist → versioned agent → approval in the conversation</p>
+        <p data-i18n="lapBody2">Risky tool calls wait for approval in the conversation, and secrets stay in the OS keychain. The platform serves its own MCP endpoint too, so other agents can run yours — but never approve for you.</p>
+        <ul class="tags" aria-label="Technologies" data-i18n-aria="technologies"><li>Agent Orchestration</li><li>FastAPI</li><li>React</li><li>Claude Code</li><li>Codex</li><li>MCP</li><li>OAuth</li><li>SQLite</li><li>Git Worktree</li><li>Review Loop</li><li>Workflow</li></ul>
+        <p class="band-label" data-i18n="privateRepo">Private repository</p>
+      </div>
+    </section>
+
+    <section class="section featured">
+      <div class="section-index reveal">02</div>
       <div class="project-copy reveal">
         <h2>Stentor</h2>
-        <p class="subtitle">A local agent workspace for Claude Code and Codex — supervised delegation, with a voice.</p>
-        <p>One desktop process keeps many durable conversations. The journal lives in SQLite, so closing a window, restarting a provider or switching models never throws the thread away — and a background worker reports back into the conversation that dispatched it.</p>
-        <p>Project work runs through a supervised pipeline: read-only repository research, a requirements interview, implementation inside an isolated git worktree, then an independent read-only review. <b>FIXABLE</b> findings go back to the original implementer for another round; anything short of an explicit <b>PASS</b> fails closed and stops for you.</p>
+        <p class="subtitle" data-i18n="stentorSubtitle">A local agent workspace for Claude Code and Codex — supervised delegation, with a voice.</p>
+        <p data-i18n="stentorBody1">One desktop process keeps many durable conversations. The journal lives in SQLite, so closing a window, restarting a provider or switching models never throws the thread away — and a background worker reports back into the conversation that dispatched it.</p>
+        <p data-i18n="stentorBody2">Project work runs through a supervised agent loop: research, implementation, then an independent review. Anything that fails goes back for another round, and anything uncertain stops and waits for you.</p>
         <p class="terminal"><span aria-hidden="true">&gt;</span> research → requirements → worktree → review → pass / fix / ask</p>
-        <p>And it talks. A herald narrates the pipeline through a speaking avatar and speaks up when a run actually needs a decision — so the waiting in a vibe-coding session stops being time you sit and watch.</p>
-        <ul class="tags" aria-label="Technologies"><li>Agent Orchestration</li><li>Claude Code</li><li>Codex</li><li>MCP</li><li>Git Worktree</li><li>Review Loop</li><li>Persistent Memory</li><li>SQLite</li><li>TTS</li><li>STT</li><li>Python</li></ul>
-        <p class="band-label">Private repository</p>
+        <p data-i18n="stentorBody3">Stentor talks: it speaks up when a run actually needs your decision, freeing your attention during agent coding.</p>
+        <ul class="tags" aria-label="Technologies" data-i18n-aria="technologies"><li>Agent Orchestration</li><li>Claude Code</li><li>Codex</li><li>MCP</li><li>Git Worktree</li><li>Review Loop</li><li>Persistent Memory</li><li>SQLite</li><li>TTS</li><li>STT</li><li>Python</li></ul>
+        <p class="band-label" data-i18n="privateRepo">Private repository</p>
       </div>
       <figure class="project-shot reveal">
         <div class="window-bar"><span></span><span></span><span></span><b>STENTOR / LIVE WORKSPACE</b></div>
         <div class="deck" data-deck="stentor">
-          <div class="deck-card"><picture><source type="image/webp" srcset="assets/projects/stentor01.webp"><img src="assets/projects/stentor01.png" alt="Stentor agent orchestration dashboard" width="1028" height="1295" loading="lazy" decoding="async"></picture></div>
-          <div class="deck-card"><picture><source type="image/webp" srcset="assets/projects/stentor02.webp"><img src="assets/projects/stentor02.png" alt="Stentor worker loop detail" width="1020" height="1283" loading="lazy" decoding="async"></picture></div>
-          <div class="deck-card"><picture><source type="image/webp" srcset="assets/projects/stentor03.webp"><img src="assets/projects/stentor03.png" alt="Stentor workspace settings" width="1009" height="1678" loading="lazy" decoding="async"></picture></div>
+          <div class="deck-card"><picture><source type="image/webp" srcset="assets/projects/stentor01.webp"><img src="assets/projects/stentor01.png" alt="Stentor agent orchestration dashboard" data-i18n-alt="stentorAlt1" width="1028" height="1295" loading="lazy" decoding="async"></picture></div>
+          <div class="deck-card"><picture><source type="image/webp" srcset="assets/projects/stentor02.webp"><img src="assets/projects/stentor02.png" alt="Stentor worker loop detail" data-i18n-alt="stentorAlt2" width="1020" height="1283" loading="lazy" decoding="async"></picture></div>
+          <div class="deck-card"><picture><source type="image/webp" srcset="assets/projects/stentor03.webp"><img src="assets/projects/stentor03.png" alt="Stentor workspace settings" data-i18n-alt="stentorAlt3" width="1009" height="1678" loading="lazy" decoding="async"></picture></div>
         </div>
       </figure>
     </section>
 
     <section class="section other-projects" aria-labelledby="other-title">
-      <div class="section-heading reveal"><p class="eyebrow" id="other-title">OTHER PROJECTS</p></div>
+      <div class="section-heading reveal"><p class="eyebrow" id="other-title" data-i18n="otherProjects">OTHER PROJECTS</p></div>
       <div class="project-grid">
         <article class="project-card reveal">
-          <div class="card-heading"><span>02</span><div><h3>Persona <span class="role">Contributor</span></h3><p>Cross-platform AI avatar application</p></div></div>
+          <div class="card-heading"><span>03</span><div><h3>Persona <span class="role" data-i18n="roleContributor">Contributor</span></h3><p data-i18n="personaSummary">Cross-platform AI avatar application</p></div></div>
           <div class="card-media">
             <div class="deck" data-deck="persona">
-              <div class="deck-card"><img src="assets/projects/persona01.jpg" alt="Persona voice chat interface" width="1588" height="1023" loading="lazy" decoding="async"></div>
-              <div class="deck-card"><picture><source type="image/webp" srcset="assets/projects/persona02.webp"><img src="assets/projects/persona02.png" alt="Persona settings" width="1151" height="768" loading="lazy" decoding="async"></picture></div>
+              <div class="deck-card"><img src="assets/projects/persona01.jpg" alt="Persona voice chat interface" data-i18n-alt="personaAlt1" width="1588" height="1023" loading="lazy" decoding="async"></div>
+              <div class="deck-card"><picture><source type="image/webp" srcset="assets/projects/persona02.webp"><img src="assets/projects/persona02.png" alt="Persona settings" data-i18n-alt="personaAlt2" width="1151" height="768" loading="lazy" decoding="async"></picture></div>
             </div>
             <ul class="vertical-tags"><li>VRM</li><li>Electron</li><li>TypeScript</li><li>OAuth</li><li>MCP</li></ul>
           </div>
           <div class="card-footnote">
-            <p class="band-label">My contributions</p>
+            <p class="band-label" data-i18n="myContributions">My contributions</p>
             <ul class="contrib-list">
-              <li>VRoid Hub OAuth integration</li>
-              <li>MCP performance improvements</li>
-              <li>User–avatar interaction features</li>
+              <li data-i18n="oauthVroid">VRoid Hub OAuth integration</li>
+              <li data-i18n="personaMcp">MCP performance improvements</li>
+              <li data-i18n="personaInteraction">User–avatar interaction features</li>
             </ul>
-            <p class="card-links"><a href="https://github.com/xikhar/persona" target="_blank" rel="noopener noreferrer">View on GitHub <span aria-hidden="true">↗</span></a></p>
+            <p class="card-links"><a href="https://github.com/xikhar/persona" target="_blank" rel="noopener noreferrer"><span data-i18n="viewGithub">View on GitHub</span> <span aria-hidden="true">↗</span></a></p>
           </div>
         </article>
         <article class="project-card reveal">
-          <div class="card-heading"><span>03</span><div><h3>AVATAR <span class="role">Co-author</span></h3><p>A lipsyncing VRM companion for work, study, and everyday listening.</p></div></div>
+          <div class="card-heading"><span>04</span><div><h3>AVATAR <span class="role" data-i18n="roleCoauthor">Co-author</span></h3><p data-i18n="avatarSummary">A lipsyncing VRM companion for work, study, and everyday listening.</p></div></div>
           <div class="card-media">
             <div class="deck" data-deck="avatar">
-              <div class="deck-card"><picture><source type="image/webp" srcset="assets/projects/avatar01.webp"><img src="assets/projects/avatar01.png" alt="AVATAR character view with the model pose controls" width="555" height="784" loading="lazy" decoding="async"></picture></div>
-              <div class="deck-card"><picture><source type="image/webp" srcset="assets/projects/avatar02.webp"><img src="assets/projects/avatar02.png" alt="AVATAR desktop companion beside its VRoid Hub setup panel" width="1429" height="795" loading="lazy" decoding="async"></picture></div>
+              <div class="deck-card"><picture><source type="image/webp" srcset="assets/projects/avatar01.webp"><img src="assets/projects/avatar01.png" alt="AVATAR character view with the model pose controls" data-i18n-alt="avatarAlt1" width="555" height="784" loading="lazy" decoding="async"></picture></div>
+              <div class="deck-card"><picture><source type="image/webp" srcset="assets/projects/avatar02.webp"><img src="assets/projects/avatar02.png" alt="AVATAR desktop companion beside its VRoid Hub setup panel" data-i18n-alt="avatarAlt2" width="1429" height="795" loading="lazy" decoding="async"></picture></div>
             </div>
             <ul class="vertical-tags"><li>VRM</li><li>VRoid Hub</li><li>OAuth</li><li>MCP</li><li>Motion Bus</li><li>Caching</li></ul>
           </div>
           <div class="card-footnote">
-            <p class="band-label">My contributions</p>
+            <p class="band-label" data-i18n="myContributions">My contributions</p>
             <ul class="contrib-list">
-              <li>VRoid Hub OAuth integration</li>
-              <li>MCP service and motion bus integration</li>
-              <li>Caching and performance improvements</li>
+              <li data-i18n="oauthVroid">VRoid Hub OAuth integration</li>
+              <li data-i18n="avatarMcp">MCP service and motion bus integration</li>
+              <li data-i18n="avatarCache">Caching and performance improvements</li>
             </ul>
-            <p class="card-links"><a href="https://github.com/ARPAHLS/avatar" target="_blank" rel="noopener noreferrer">View on GitHub <span aria-hidden="true">↗</span></a><a href="https://doi.org/10.5281/zenodo.21791157" target="_blank" rel="noopener noreferrer">DOI <span aria-hidden="true">↗</span></a></p>
+            <p class="card-links"><a href="https://github.com/ARPAHLS/avatar" target="_blank" rel="noopener noreferrer"><span data-i18n="viewGithub">View on GitHub</span> <span aria-hidden="true">↗</span></a><a href="https://doi.org/10.5281/zenodo.21791157" target="_blank" rel="noopener noreferrer">DOI <span aria-hidden="true">↗</span></a></p>
           </div>
         </article>
         <article class="project-card reveal">
-          <div class="card-heading"><span>04</span><div><h3>KyoKyoBot <span class="role role-own">Author</span></h3><p>Chat bot with user-defined characters — RAG over its own lore and chat history</p></div></div>
+          <div class="card-heading"><span>05</span><div><h3>KyoKyoBot <span class="role role-own" data-i18n="roleAuthor">Author</span></h3><p data-i18n="kyokyoSummary">Chat bot with user-defined characters — RAG over its own lore and chat history</p></div></div>
           <div class="card-media">
             <div class="deck" data-deck="kyokyobot">
-              <div class="deck-card"><picture><source type="image/webp" srcset="assets/projects/kyokyobot01.webp"><img src="assets/projects/kyokyobot01.png" alt="KyoKyoBot project highlights" width="1052" height="577" loading="lazy" decoding="async"></picture></div>
-              <div class="deck-card"><picture><source type="image/webp" srcset="assets/projects/kyokyobot02.webp"><img src="assets/projects/kyokyobot02.png" alt="KyoKyoBot project highlights" width="1043" height="580" loading="lazy" decoding="async"></picture></div>
+              <div class="deck-card"><picture><source type="image/webp" srcset="assets/projects/kyokyobot01.webp"><img src="assets/projects/kyokyobot01.png" alt="KyoKyoBot project highlights" data-i18n-alt="kyokyoAlt" width="1052" height="577" loading="lazy" decoding="async"></picture></div>
+              <div class="deck-card"><picture><source type="image/webp" srcset="assets/projects/kyokyobot02.webp"><img src="assets/projects/kyokyobot02.png" alt="KyoKyoBot project highlights" data-i18n-alt="kyokyoAlt" width="1043" height="580" loading="lazy" decoding="async"></picture></div>
             </div>
             <ul class="vertical-tags"><li>Discord</li><li>RAG</li><li>LlamaIndex</li><li>Qdrant</li><li>FastEmbed</li><li>Memory</li><li>LLM</li></ul>
           </div>
           <div class="card-footnote">
-            <p class="band-label">What it does</p>
+            <p class="band-label" data-i18n="whatItDoes">What it does</p>
             <ul class="contrib-list feature-list">
-              <li>Any character you define — isekai, novel cast, or a plain assistant</li>
-              <li>Per-channel chat history, on local files or a database</li>
-              <li>Long-term memory shared across channels, grounded by RAG</li>
-              <li>Many people in one channel, talking to one character</li>
+              <li data-i18n="kyokyo1">Any character you define — isekai, novel cast, or a plain assistant</li>
+              <li data-i18n="kyokyo2">Per-channel chat history, on local files or a database</li>
+              <li data-i18n="kyokyo3">Long-term memory shared across channels, grounded by RAG</li>
+              <li data-i18n="kyokyo4">Many people in one channel, talking to one character</li>
             </ul>
-            <p class="band-label">Private repository</p>
-          </div>
-        </article>
-        <article class="project-card reveal">
-          <div class="card-heading"><span>05</span><div><h3>Local Agent Platform <span class="role role-own">Author</span></h3><p>A local control plane that composes skills and MCP tools into versioned, permission-bounded agents</p></div></div>
-          <div class="card-media">
-            <div class="deck" data-deck="localagent">
-              <div class="deck-card"><picture><source type="image/webp" srcset="assets/projects/lap01-960.webp 960w, assets/projects/lap01.webp 1920w" sizes="(max-width:650px) 92vw, (max-width:1100px) 46vw, 420px"><img src="assets/projects/lap01.jpg" alt="Local Agent Platform home page with the agent picker" width="1915" height="899" loading="lazy" decoding="async"></picture></div>
-              <div class="deck-card"><picture><source type="image/webp" srcset="assets/projects/lap02-960.webp 960w, assets/projects/lap02.webp 1920w" sizes="(max-width:650px) 92vw, (max-width:1100px) 46vw, 420px"><img src="assets/projects/lap02.jpg" alt="Agents list with runtime, version and side-effect level" width="1888" height="896" loading="lazy" decoding="async"></picture></div>
-              <div class="deck-card"><picture><source type="image/webp" srcset="assets/projects/lap03-960.webp 960w, assets/projects/lap03.webp 1920w" sizes="(max-width:650px) 92vw, (max-width:1100px) 46vw, 420px"><img src="assets/projects/lap03.jpg" alt="Plugin and skill registry with versioned snapshots" width="1915" height="904" loading="lazy" decoding="async"></picture></div>
-              <div class="deck-card"><picture><source type="image/webp" srcset="assets/projects/lap04-960.webp 960w, assets/projects/lap04.webp 1920w" sizes="(max-width:650px) 92vw, (max-width:1100px) 46vw, 420px"><img src="assets/projects/lap04.jpg" alt="MCP server registry with local and remote servers" width="1918" height="909" loading="lazy" decoding="async"></picture></div>
-            </div>
-            <ul class="vertical-tags"><li>FastAPI</li><li>React</li><li>Claude Code</li><li>Codex</li><li>MCP</li><li>OAuth</li><li>SQLite</li></ul>
-          </div>
-          <div class="card-footnote">
-            <p class="band-label">What it does</p>
-            <ul class="contrib-list feature-list">
-              <li>Agents built from versioned skills and an MCP tool allowlist, on Claude Code or Codex</li>
-              <li>A Builder agent drafts skills and agents from plain language; nothing ships without review</li>
-              <li>Risky tool calls wait for approval in the conversation; secrets stay in the OS keychain</li>
-              <li>Serves its own MCP endpoint, so other agents can run yours but never approve for you</li>
-            </ul>
-            <p class="band-label">In active development</p>
-            <ul class="contrib-list feature-list">
-              <li>Stentor's features are being ported over step by step</li>
-            </ul>
-            <p class="band-label">Private repository</p>
+            <p class="band-label" data-i18n="privateRepo">Private repository</p>
           </div>
         </article>
       </div>
@@ -177,46 +180,46 @@
 
     <div class="two-column">
       <section class="section compact" id="contributions">
-        <div class="list-title reveal"><h2><span aria-hidden="true">◉</span> Other contributions</h2><small>// open source</small></div>
-        <a class="list-row reveal" href="https://github.com/run-llama/llama_index" target="_blank" rel="noopener noreferrer"><i></i><span><b>LlamaIndex</b><small>Bug fixes and improvements</small></span><strong>View on GitHub <span aria-hidden="true">↗</span></strong></a>
-        <a class="list-row reveal" href="https://github.com/Kirakun0328/text-to-vrma" target="_blank" rel="noopener noreferrer"><i></i><span><b>text-to-vrma</b><small>Claude API support</small></span><strong>View on GitHub <span aria-hidden="true">↗</span></strong></a>
-        <a class="list-row reveal" href="https://ccumvllab.github.io/new-site/download.html" target="_blank" rel="noopener noreferrer"><i></i><span><b>CCUMVL-Vehicle-ReID Dataset</b><small>Vehicle re-identification dataset, built and released during my master's</small></span><strong>View dataset <span aria-hidden="true">↗</span></strong></a>
+        <div class="list-title reveal"><h2 data-i18n="otherContributions"><span aria-hidden="true">◉</span> Other contributions</h2><small>// open source</small></div>
+        <a class="list-row reveal" href="https://github.com/run-llama/llama_index" target="_blank" rel="noopener noreferrer"><i></i><span><b>LlamaIndex</b><small data-i18n="llamaindex">Bug fixes and improvements</small></span><strong><span data-i18n="viewGithub">View on GitHub</span> <span aria-hidden="true">↗</span></strong></a>
+        <a class="list-row reveal" href="https://github.com/Kirakun0328/text-to-vrma" target="_blank" rel="noopener noreferrer"><i></i><span><b>text-to-vrma</b><small data-i18n="textToVrma">Claude API support</small></span><strong><span data-i18n="viewGithub">View on GitHub</span> <span aria-hidden="true">↗</span></strong></a>
+        <a class="list-row reveal" href="https://ccumvllab.github.io/new-site/download.html" target="_blank" rel="noopener noreferrer"><i></i><span><b>CCUMVL-Vehicle-ReID Dataset</b><small data-i18n="dataset">Vehicle re-identification dataset, built and released during my master's</small></span><strong><span data-i18n="viewDataset">View dataset</span> <span aria-hidden="true">↗</span></strong></a>
       </section>
       <section class="section compact" id="experience">
-        <div class="list-title reveal"><h2><span aria-hidden="true">▣</span> Experience</h2><small>// career</small></div>
+        <div class="list-title reveal"><h2 data-i18n="experience"><span aria-hidden="true">▣</span> Experience</h2><small>// career</small></div>
         <div class="timeline reveal">
           <time datetime="2024-11/2026-07">2024.11<br>– 2026.07</time><i></i>
           <div>
-            <b>MaiAgent Co., Ltd.</b><small>Senior Backend Engineer</small>
+            <b>MaiAgent Co., Ltd.</b><small data-i18n="seniorBackend">Senior Backend Engineer</small>
             <ul class="role-points">
-              <li>Built core agentic conversation and workflow features for a production AI assistant platform; asynchronous execution cut processing time by over 60% in key use cases.</li>
-              <li>Redesigned the backend architecture — decoupled assistants from knowledge bases, added multi-source retrieval with QueryFusionRetriever.</li>
-              <li>Built and maintained a Text-to-SQL pipeline for natural-language database queries.</li>
-              <li>Integrated third-party communication platforms and implemented MCP OAuth authentication.</li>
-              <li>Automated engineering workflow with GitHub Issues, Sentry and Slack bots for monitoring and alerting, taking the conversation service error rate from peaks of 5% to consistently under 0.5%.</li>
+              <li data-i18n="mai1">Built core agentic conversation and workflow features for a production AI assistant platform; asynchronous execution cut processing time by over 60% in key use cases.</li>
+              <li data-i18n="mai2">Redesigned the backend architecture — decoupled assistants from knowledge bases, added multi-source retrieval with QueryFusionRetriever.</li>
+              <li data-i18n="mai3">Built and maintained a Text-to-SQL pipeline for natural-language database queries.</li>
+              <li data-i18n="mai4">Integrated third-party communication platforms and implemented MCP OAuth authentication.</li>
+              <li data-i18n="mai5">Automated engineering workflow with GitHub Issues, Sentry and Slack bots for monitoring and alerting, taking the conversation service error rate from peaks of 5% to consistently under 0.5%.</li>
             </ul>
           </div>
         </div>
         <div class="timeline study reveal">
           <time datetime="2022-09/2024-08">2022.09<br>– 2024.08</time><i></i>
           <div>
-            <b>National Chung Cheng University</b><small>M.S. in Computer Science and Information Engineering</small>
+            <b data-i18n="ccu">National Chung Cheng University</b><small data-i18n="ccuMaster">M.S. in Computer Science and Information Engineering</small>
           </div>
         </div>
         <div class="timeline reveal">
           <time datetime="2018-03/2021-02">2018.03<br>– 2021.02</time><i></i>
           <div>
-            <b>Ares International Corporation</b><small>Senior System Designer</small>
+            <b data-i18n="ares">Ares International Corporation</b><small data-i18n="seniorDesigner">Senior System Designer</small>
             <ul class="role-points">
-              <li>Developed and maintained core backend and batch systems.</li>
-              <li>Maintained QA and CI environments and automated software packaging, cutting packaging time by over 80%.</li>
+              <li data-i18n="ares1">Developed and maintained core backend and batch systems.</li>
+              <li data-i18n="ares2">Maintained QA and CI environments and automated software packaging, cutting packaging time by over 80%.</li>
             </ul>
           </div>
         </div>
         <div class="timeline study reveal">
           <time datetime="2013-09/2017-06">2013.09<br>– 2017.06</time><i></i>
           <div>
-            <b>National Chung Cheng University</b><small>B.S. in Computer Science and Information Engineering</small>
+            <b data-i18n="ccu">National Chung Cheng University</b><small data-i18n="ccuBachelor">B.S. in Computer Science and Information Engineering</small>
           </div>
         </div>
       </section>
@@ -224,9 +227,9 @@
 
     <section class="contact tea-party" id="contact" aria-labelledby="tea-title">
       <div class="contact-copy reveal">
-        <p class="eyebrow">05 / ALWAYS TIME FOR TEA</p>
-        <h2 id="tea-title">Take a seat.</h2>
-        <p>Contact me.</p>
+        <p class="eyebrow" data-i18n="teaEyebrow">05 / ALWAYS TIME FOR TEA</p>
+        <h2 id="tea-title" data-i18n="teaTitle">Take a seat.</h2>
+        <p data-i18n="teaContact">Contact me.</p>
         <div class="socials">
           <a href="https://github.com/AUDOSt0ck1ng" target="_blank" rel="noreferrer" aria-label="GitHub" title="GitHub">
             <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
@@ -238,12 +241,13 @@
             <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" d="M1.4 3.6h13.2v8.8H1.4z"/><path fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" d="m1.7 4.1 6.3 4.6 6.3-4.6"/></svg>
           </a>
         </div>
-        <span class="tea-time">03:00 &nbsp; / &nbsp; Time stays. Ideas wander.</span>
+        <span class="tea-time" data-i18n="teaTime">03:00 &nbsp; / &nbsp; Time stays. Ideas wander.</span>
       </div>
       <div class="tea-art" aria-hidden="true"><picture><source type="image/webp" srcset="assets/art/three-oclock-tea-party.webp"><img src="assets/art/three-oclock-tea-party.png" alt="" width="2171" height="688" loading="lazy" decoding="async"></picture></div>
     </section>
   </main>
   <footer><span>© <span id="year"></span></span></footer>
+  <script src="i18n.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
