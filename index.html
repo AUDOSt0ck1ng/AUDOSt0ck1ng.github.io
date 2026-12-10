@@ -51,12 +51,12 @@
       <div class="hero-copy">
         <p class="eyebrow" data-i18n="heroEyebrow"><b>Hsu Heng-Cheng</b><span class="zh" lang="zh-Hant">許恒誠</span> / AI · BACKEND ENGINEER</p>
         <h1 data-i18n="heroTitle">I build the systems<br>that <em>hold it together</em>.</h1>
-        <p class="lead" data-i18n="heroLead">Agent orchestration, retrieval pipelines, and the backend that keeps an LLM demo standing up in production.</p>
+        <p class="lead" data-i18n="heroLead">I build agent orchestration and document retrieval services that run reliably in production.</p>
         <div class="actions">
           <a class="button button-light" href="#work"><span data-i18n="viewWork">View my work</span> <span aria-hidden="true">→</span></a>
           <a class="button" href="#contact"><span data-i18n="getInTouch">Get in touch</span> <span aria-hidden="true">↗</span></a>
         </div>
-        <p class="terminal" aria-label="Current direction" data-i18n-aria="currentDirection"><span aria-hidden="true">&gt;</span> cat /info/AudoSt0ck1ng <a href="assets/hhc-resume.pdf" download="hhc-resume.pdf">hhc-resume.pdf</a> <b></b></p>
+        <p class="terminal" aria-label="Current direction" data-i18n-aria="currentDirection"><span aria-hidden="true">&gt;</span> cat /info/AudoSt0ck1ng <a href="assets/hhc-resume.pdf" download="hhc-resume.pdf" hreflang="en">hhc-resume.pdf</a> <a href="assets/hhc-resume-zh.pdf" download="許恒誠中文履歷.pdf" hreflang="zh-Hant">hhc-resume-zh.pdf</a> <b></b></p>
       </div>
 
       <div class="wonderland" aria-hidden="true">
@@ -67,8 +67,9 @@
     <section class="section featured featured-wide" id="work">
       <div class="section-index reveal">01</div>
       <div class="project-copy project-head reveal">
-        <h2>Local Agent Platform</h2>
-        <p class="subtitle" data-i18n="lapSubtitle">A local control plane that composes skills and MCP tools into versioned, permission-bounded agents.</p>
+        <h2>Vilicus</h2>
+        <p class="project-alias">Local Agent Platform</p>
+        <p class="subtitle" data-i18n="lapSubtitle">Build and run AI agents on your own computer, with versioned skills and clear tool permissions.</p>
       </div>
       <figure class="project-shot reveal">
         <div class="window-bar"><span></span><span></span><span></span><b>LOCAL AGENT / CONTROL PLANE</b></div>
@@ -84,10 +85,11 @@
         </div>
       </figure>
       <div class="project-copy project-body reveal">
-        <p data-i18n="lapBody1">Agents are built from versioned skills and an MCP tool allowlist, and run on Claude Code or Codex. A Builder agent drafts skills and agents from plain language; nothing ships without review.</p>
-        <p class="terminal" data-i18n="lapFlow"><span aria-hidden="true">&gt;</span> skills + tool allowlist → versioned agent → approval in the conversation</p>
-        <p data-i18n="lapBody2">Risky tool calls wait for approval in the conversation, and secrets stay in the OS keychain. The platform serves its own MCP endpoint too, so other agents can run yours — but never approve for you.</p>
-        <ul class="tags" aria-label="Technologies" data-i18n-aria="technologies"><li>Agent Orchestration</li><li>FastAPI</li><li>React</li><li>Claude Code</li><li>Codex</li><li>MCP</li><li>OAuth</li><li>SQLite</li><li>Git Worktree</li><li>Review Loop</li><li>Workflow</li></ul>
+        <p data-i18n="lapBody1"><span class="sentence">Run versioned agents on Claude Code or Codex, with reusable skills and defined tool access.</span><span class="sentence">The Builder drafts skills and agents from plain language, ready for your review.</span></p>
+        <p data-i18n="lapBody2"><span class="sentence">Workflows can pass tasks between agents in a defined order, with loops when needed; you can track each step, tool call and result.</span><span class="sentence">Start a workflow from a conversation, or schedule an agent to run at a set time.</span></p>
+        <p data-i18n="lapBody3">High-risk actions require your approval, while credentials stay in the operating system's credential store.</p>
+        <p class="terminal" data-i18n="lapFlow"><span aria-hidden="true">&gt;</span> skills + allowed tools → versioned agent → visible execution + approval</p>
+        <ul class="tags" aria-label="Technologies" data-i18n-aria="technologies"><li>Agent Orchestration</li><li>FastAPI</li><li>React</li><li>Claude Code</li><li>Codex</li><li>MCP</li><li>Jev</li><li>OAuth</li><li>SQLite</li><li>Git Worktree</li><li>Review Loop</li><li>Workflow</li></ul>
         <p class="band-label" data-i18n="privateRepo">Private repository</p>
       </div>
     </section>
@@ -96,20 +98,41 @@
       <div class="section-index reveal">02</div>
       <div class="project-copy reveal">
         <h2>Stentor</h2>
-        <p class="subtitle" data-i18n="stentorSubtitle">A local agent workspace for Claude Code and Codex — supervised delegation, with a voice.</p>
-        <p data-i18n="stentorBody1">One desktop process keeps many durable conversations. The journal lives in SQLite, so closing a window, restarting a provider or switching models never throws the thread away — and a background worker reports back into the conversation that dispatched it.</p>
-        <p data-i18n="stentorBody2">Project work runs through a supervised agent loop: research, implementation, then an independent review. Anything that fails goes back for another round, and anything uncertain stops and waits for you.</p>
+        <p class="subtitle" data-i18n="stentorSubtitle">A local workspace that gives Claude Code and Codex a voice and delegates project work to supervised workers.</p>
+        <p data-i18n="stentorBody1"><span class="sentence">Stentor keeps conversations in one place and reads streamed replies aloud sentence by sentence.</span><span class="sentence">An optional Persona app can animate a desktop character from that audio.</span></p>
+        <p data-i18n="stentorBody2"><span class="sentence">When a task needs implementation, Stentor delegates it to Claude Code or Codex workers.</span><span class="sentence">A supervised pipeline can include research, implementation and review; progress and results return to the original conversation.</span></p>
+        <p data-i18n="stentorBody3"><span class="sentence">Conversation history persists in SQLite, and the dashboard shows work windows and settings.</span><span class="sentence">Stentor speaks up when it needs your decision.</span></p>
         <p class="terminal"><span aria-hidden="true">&gt;</span> research → requirements → worktree → review → pass / fix / ask</p>
-        <p data-i18n="stentorBody3">Stentor talks: it speaks up when a run actually needs your decision, freeing your attention during agent coding.</p>
         <ul class="tags" aria-label="Technologies" data-i18n-aria="technologies"><li>Agent Orchestration</li><li>Claude Code</li><li>Codex</li><li>MCP</li><li>Git Worktree</li><li>Review Loop</li><li>Persistent Memory</li><li>SQLite</li><li>TTS</li><li>STT</li><li>Python</li></ul>
         <p class="band-label" data-i18n="privateRepo">Private repository</p>
       </div>
       <figure class="project-shot reveal">
         <div class="window-bar"><span></span><span></span><span></span><b>STENTOR / LIVE WORKSPACE</b></div>
         <div class="deck" data-deck="stentor">
-          <div class="deck-card"><picture><source type="image/webp" srcset="assets/projects/stentor01.webp"><img src="assets/projects/stentor01.png" alt="Stentor agent orchestration dashboard" data-i18n-alt="stentorAlt1" width="1028" height="1295" loading="lazy" decoding="async"></picture></div>
-          <div class="deck-card"><picture><source type="image/webp" srcset="assets/projects/stentor02.webp"><img src="assets/projects/stentor02.png" alt="Stentor worker loop detail" data-i18n-alt="stentorAlt2" width="1020" height="1283" loading="lazy" decoding="async"></picture></div>
-          <div class="deck-card"><picture><source type="image/webp" srcset="assets/projects/stentor03.webp"><img src="assets/projects/stentor03.png" alt="Stentor workspace settings" data-i18n-alt="stentorAlt3" width="1009" height="1678" loading="lazy" decoding="async"></picture></div>
+          <div class="deck-card"><picture><source type="image/webp" srcset="assets/projects/stentor01.webp"><img src="assets/projects/stentor01.png" alt="Stentor dashboard with conversation and delegated work notification" data-i18n-alt="stentorAlt1" width="1028" height="1295" loading="lazy" decoding="async"></picture></div>
+          <div class="deck-card"><picture><source type="image/webp" srcset="assets/projects/stentor02.webp"><img src="assets/projects/stentor02.png" alt="Stentor settings for CLI, model, language and persona card" data-i18n-alt="stentorAlt2" width="1020" height="1283" loading="lazy" decoding="async"></picture></div>
+          <div class="deck-card"><picture><source type="image/webp" srcset="assets/projects/stentor03.webp"><img src="assets/projects/stentor03.png" alt="Stentor settings categories and delegated work details" data-i18n-alt="stentorAlt3" width="1009" height="1678" loading="lazy" decoding="async"></picture></div>
+        </div>
+      </figure>
+    </section>
+
+    <section class="section featured" aria-labelledby="percontor-title">
+      <div class="section-index reveal">03</div>
+      <div class="project-copy reveal">
+        <h2 id="percontor-title">Percontor</h2>
+        <p class="subtitle" data-i18n="percontorSubtitle">A local retrieval service that makes your own documents searchable by AI agents.</p>
+        <p data-i18n="percontorBody1">Create knowledge bases from notes, manuals and project files. The web panel keeps documents and their underlying Qdrant collections manageable.</p>
+        <p data-i18n="percontorBody2">Search combines vector results with optional BM25 and reranking. Read-only MCP tools give agents relevant passages with source information, and every query is logged with per-stage timing.</p>
+        <p class="terminal"><span aria-hidden="true">&gt;</span> query → vector + BM25 → RRF → rerank → MCP</p>
+        <ul class="tags" aria-label="Technologies" data-i18n-aria="technologies"><li>Python</li><li>FastAPI</li><li>Qdrant</li><li>LlamaIndex</li><li>BM25</li><li>RRF</li><li>MCP</li></ul>
+        <p class="band-label" data-i18n="privateRepo">Private repository</p>
+      </div>
+      <figure class="project-shot reveal">
+        <div class="window-bar"><span></span><span></span><span></span><b>PERCONTOR / RETRIEVAL PANEL</b></div>
+        <div class="deck" data-deck="percontor">
+          <div class="deck-card"><picture><source type="image/webp" srcset="assets/projects/percontor01.webp"><img src="assets/projects/percontor01.jpg" alt="Percontor admin panel with vector database connections and registered collections" data-i18n-alt="percontorAlt1" width="1040" height="725" loading="lazy" decoding="async"></picture></div>
+          <div class="deck-card"><picture><source type="image/webp" srcset="assets/projects/percontor02.webp"><img src="assets/projects/percontor02.jpg" alt="A chat agent answering with passages retrieved through Percontor's MCP search" data-i18n-alt="percontorAlt2" width="876" height="1167" loading="lazy" decoding="async"></picture></div>
+          <div class="deck-card"><picture><source type="image/webp" srcset="assets/projects/percontor03.webp"><img src="assets/projects/percontor03.jpg" alt="Query log with per-stage timing for vector search, BM25, RRF and reranking" data-i18n-alt="percontorAlt3" width="1021" height="1163" loading="lazy" decoding="async"></picture></div>
         </div>
       </figure>
     </section>
@@ -118,11 +141,11 @@
       <div class="section-heading reveal"><p class="eyebrow" id="other-title" data-i18n="otherProjects">OTHER PROJECTS</p></div>
       <div class="project-grid">
         <article class="project-card reveal">
-          <div class="card-heading"><span>03</span><div><h3>Persona <span class="role" data-i18n="roleContributor">Contributor</span></h3><p data-i18n="personaSummary">Cross-platform AI avatar application</p></div></div>
+          <div class="card-heading"><span>04</span><div><h3>Persona <span class="role" data-i18n="roleContributor">Contributor</span></h3><p data-i18n="personaSummary">A cross-platform desktop VRM character that responds to a chosen app's audio.</p></div></div>
           <div class="card-media">
             <div class="deck" data-deck="persona">
-              <div class="deck-card"><img src="assets/projects/persona01.jpg" alt="Persona voice chat interface" data-i18n-alt="personaAlt1" width="1588" height="1023" loading="lazy" decoding="async"></div>
-              <div class="deck-card"><picture><source type="image/webp" srcset="assets/projects/persona02.webp"><img src="assets/projects/persona02.png" alt="Persona settings" data-i18n-alt="personaAlt2" width="1151" height="768" loading="lazy" decoding="async"></picture></div>
+              <div class="deck-card"><img src="assets/projects/persona01.jpg" alt="Persona desktop avatar beside an external voice chat app" data-i18n-alt="personaAlt1" width="1588" height="1023" loading="lazy" decoding="async"></div>
+              <div class="deck-card"><picture><source type="image/webp" srcset="assets/projects/persona02.webp"><img src="assets/projects/persona02.png" alt="Persona Actions settings for idle and speaking motions" data-i18n-alt="personaAlt2" width="1151" height="768" loading="lazy" decoding="async"></picture></div>
             </div>
             <ul class="vertical-tags"><li>VRM</li><li>Electron</li><li>TypeScript</li><li>OAuth</li><li>MCP</li></ul>
           </div>
@@ -137,11 +160,11 @@
           </div>
         </article>
         <article class="project-card reveal">
-          <div class="card-heading"><span>04</span><div><h3>AVATAR <span class="role" data-i18n="roleCoauthor">Co-author</span></h3><p data-i18n="avatarSummary">A lipsyncing VRM companion for work, study, and everyday listening.</p></div></div>
+          <div class="card-heading"><span>05</span><div><h3>AVATAR <span class="role" data-i18n="roleCoauthor">Co-author</span></h3><p data-i18n="avatarSummary">A Windows desktop VRM companion that lip-syncs to local audio and plays VRMA motions.</p></div></div>
           <div class="card-media">
             <div class="deck" data-deck="avatar">
-              <div class="deck-card"><picture><source type="image/webp" srcset="assets/projects/avatar01.webp"><img src="assets/projects/avatar01.png" alt="AVATAR character view with the model pose controls" data-i18n-alt="avatarAlt1" width="555" height="784" loading="lazy" decoding="async"></picture></div>
-              <div class="deck-card"><picture><source type="image/webp" srcset="assets/projects/avatar02.webp"><img src="assets/projects/avatar02.png" alt="AVATAR desktop companion beside its VRoid Hub setup panel" data-i18n-alt="avatarAlt2" width="1429" height="795" loading="lazy" decoding="async"></picture></div>
+              <div class="deck-card"><picture><source type="image/webp" srcset="assets/projects/avatar01.webp"><img src="assets/projects/avatar01.png" alt="AVATAR desktop character and bottom control bar" data-i18n-alt="avatarAlt1" width="555" height="784" loading="lazy" decoding="async"></picture></div>
+              <div class="deck-card"><picture><source type="image/webp" srcset="assets/projects/avatar02.webp"><img src="assets/projects/avatar02.png" alt="AVATAR character beside its VRoid Hub connection panel" data-i18n-alt="avatarAlt2" width="1429" height="795" loading="lazy" decoding="async"></picture></div>
             </div>
             <ul class="vertical-tags"><li>VRM</li><li>VRoid Hub</li><li>OAuth</li><li>MCP</li><li>Motion Bus</li><li>Caching</li></ul>
           </div>
@@ -156,7 +179,7 @@
           </div>
         </article>
         <article class="project-card reveal">
-          <div class="card-heading"><span>05</span><div><h3>KyoKyoBot <span class="role role-own" data-i18n="roleAuthor">Author</span></h3><p data-i18n="kyokyoSummary">Chat bot with user-defined characters — RAG over its own lore and chat history</p></div></div>
+          <div class="card-heading"><span>06</span><div><h3>KyoKyoBot <span class="role role-own" data-i18n="roleAuthor">Author</span></h3><p data-i18n="kyokyoSummary">Chat bot with user-defined characters — RAG over its own lore and chat history</p></div></div>
           <div class="card-media">
             <div class="deck" data-deck="kyokyobot">
               <div class="deck-card"><picture><source type="image/webp" srcset="assets/projects/kyokyobot01.webp"><img src="assets/projects/kyokyobot01.png" alt="KyoKyoBot project highlights" data-i18n-alt="kyokyoAlt" width="1052" height="577" loading="lazy" decoding="async"></picture></div>
@@ -183,6 +206,7 @@
         <div class="list-title reveal"><h2 data-i18n="otherContributions"><span aria-hidden="true">◉</span> Other contributions</h2><small>// open source</small></div>
         <a class="list-row reveal" href="https://github.com/run-llama/llama_index" target="_blank" rel="noopener noreferrer"><i></i><span><b>LlamaIndex</b><small data-i18n="llamaindex">Bug fixes and improvements</small></span><strong><span data-i18n="viewGithub">View on GitHub</span> <span aria-hidden="true">↗</span></strong></a>
         <a class="list-row reveal" href="https://github.com/Kirakun0328/text-to-vrma" target="_blank" rel="noopener noreferrer"><i></i><span><b>text-to-vrma</b><small data-i18n="textToVrma">Claude API support</small></span><strong><span data-i18n="viewGithub">View on GitHub</span> <span aria-hidden="true">↗</span></strong></a>
+        <a class="list-row reveal" href="https://github.com/AUDOSt0ck1ng/duckov_modding" target="_blank" rel="noopener noreferrer"><i></i><span><b>Escape from Duckov Mod</b><small data-i18n="duckovMod">C# mod with 600+ Steam Workshop subscribers; the main branch swaps the official Visual Studio setup for a .NET dev container, ready for AI-assisted modding</small></span><strong><span data-i18n="viewGithub">View on GitHub</span> <span aria-hidden="true">↗</span></strong></a>
         <a class="list-row reveal" href="https://ccumvllab.github.io/new-site/download.html" target="_blank" rel="noopener noreferrer"><i></i><span><b>CCUMVL-Vehicle-ReID Dataset</b><small data-i18n="dataset">Vehicle re-identification dataset, built and released during my master's</small></span><strong><span data-i18n="viewDataset">View dataset</span> <span aria-hidden="true">↗</span></strong></a>
       </section>
       <section class="section compact" id="experience">
