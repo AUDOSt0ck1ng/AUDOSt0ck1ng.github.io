@@ -89,6 +89,7 @@ window.i18n = (() => {
     otherContributions: '<span aria-hidden="true">◉</span> 其他貢獻',
     llamaindex: '錯誤修正與功能改進',
     textToVrma: '新增 Claude API 支援',
+    duckovMod: 'C# 遊戲 mod，Steam 工作坊 600+ 訂閱；main branch 把官方的 Visual Studio 流程改成只需 .NET SDK 的容器開發環境，可直接用 AI 輔助開發 mod',
     dataset: '碩士期間主導製作的車輛重識別資料集',
     viewDataset: '查看資料集',
 
