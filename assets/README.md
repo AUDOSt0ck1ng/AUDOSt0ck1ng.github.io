@@ -4,7 +4,7 @@
 就必須放在這個資料夾底下。
 
     assets/art/        插畫、背景美術
-    assets/projects/   專案截圖
+    assets/projects/<project>/   專案截圖（每個專案一個資料夾）
 
 `ori_docs/` 是開發期的暫存區（原始輸出、草稿、筆記），而且它被 `.gitignore`
 忽略 —— 裡面的東西**不會被部署到 GitHub Pages**。所以絕對不要從網站引用
@@ -34,25 +34,25 @@
 |---|---|---|
 | `art/alice-and-rabbit.png` | 首屏右側背景 | 滿版裁切 |
 | `art/three-oclock-tea-party.png` | 頁尾 Contact 背景 | 滿版裁切 |
-| `projects/stentor01–03.png` | Featured 專案截圖 | 從頂端裁切，有高度上限 |
-| `projects/persona01.jpg`、`persona02.png` | Persona 卡片 | 完整顯示，不裁切 |
-| `projects/avatar01–02.png` | AVATAR 卡片 | 完整顯示，不裁切 |
-| `projects/kyokyobot01–02.png` | KyoKyoBot 卡片 | 完整顯示，不裁切 |
+| `projects/stentor/stentor01–03.png` | Featured 專案截圖 | 從頂端裁切，有高度上限 |
+| `projects/persona/persona01.jpg`、`persona02.png` | Persona 卡片 | 完整顯示，不裁切 |
+| `projects/avatar/avatar01–02.png` | AVATAR 卡片 | 完整顯示，不裁切 |
+| `projects/kyokyobot/kyokyobot01–02.png` | KyoKyoBot 卡片 | 完整顯示，不裁切 |
 
 四組現在都是多張，所以都會疊層。
 
 
 ## 加一張圖到現有的組
 
-1. 檔案丟進 `assets/projects/`，命名接著排（例如 `stentor04.png`），
+1. 檔案丟進 `assets/projects/<project>/`，命名接著排（例如 `stentor04.png`），
    並產一份同名的 `.webp`（見下方〈PNG 截圖也有 WebP 版〉）。
 2. 到 `index.html` 找到那個 `<div class="deck">`，**複製裡面那行
    `<div class="deck-card">`，改掉 `srcset`、`src`、`alt`、`width`、`height`**。
    順序就是疊層順序，第一行在最前面。
 
        <div class="deck" data-deck="stentor">
-         <div class="deck-card"><picture><source type="image/webp" srcset="assets/projects/stentor01.webp"><img src="assets/projects/stentor01.png" alt="..." width="1028" height="1295"></picture></div>
-         <div class="deck-card"><picture><source type="image/webp" srcset="assets/projects/stentor02.webp"><img src="assets/projects/stentor02.png" alt="..." width="1020" height="1283"></picture></div>
+         <div class="deck-card"><picture><source type="image/webp" srcset="assets/projects/stentor/stentor01.webp"><img src="assets/projects/stentor/stentor01.png" alt="..." width="1028" height="1295"></picture></div>
+         <div class="deck-card"><picture><source type="image/webp" srcset="assets/projects/stentor/stentor02.webp"><img src="assets/projects/stentor/stentor02.png" alt="..." width="1020" height="1283"></picture></div>
        </div>
 
    截圖本身**不是連結**：在圖上誤點一下不該把人帶離頁面。
@@ -66,7 +66,7 @@
 
 ## 把某一張換成別張
 
-1. 新圖丟進 `assets/art/` 或 `assets/projects/`。
+1. 新圖丟進 `assets/art/` 或 `assets/projects/<project>/`。
 2. 改 `index.html` 裡那一行的 `src`（有 `<picture>` 的話 `srcset` 也要改，
    並重新產 `.webp`）。
 3. **把 `width` / `height` 改成新圖的實際像素尺寸。** 這兩個屬性不是拿來
@@ -75,7 +75,7 @@
 
    查尺寸：
 
-       python -c "from PIL import Image;im=Image.open('assets/projects/stentor01.png');print(im.size)"
+       python -c "from PIL import Image;im=Image.open('assets/projects/stentor/stentor01.png');print(im.size)"
 
 4. `alt` 一併改成新圖的內容描述（首屏和頁尾那兩張是純裝飾，`alt=""` 保持空的
    就對了，不要填字）。
@@ -90,11 +90,11 @@
 **頁尾 `art/three-oclock-tea-party.png`** — 一樣滿版裁切，但左側會被漸層蓋掉當
 文字底（`.tea-art::after`），所以**左邊三分之一不要放重點**。適合很寬的橫幅比例。
 
-**Featured 截圖 `projects/stentor01.png`** — 從頂端往下裁，高度上限
+**Featured 截圖 `projects/stentor/stentor01.png`** — 從頂端往下裁，高度上限
 800px / 660px / 540px（依螢幕寬度，`.project-shot .deck-card img`）。因為是
 **從上往下裁**，重點請放截圖的上半部。
 
-**卡片 `projects/persona*`、`avatar*`、`kyokyobot*`** — `object-fit:contain`
+**卡片 `projects/persona/persona*`、`projects/avatar/avatar*`、`projects/kyokyobot/kyokyobot*`** — `object-fit:contain`
 完整顯示不裁切，卡片高度跟著圖的比例長。所以**各張卡片的首圖長寬比最好接近**，
 不然卡片會一高一低。AVATAR 那組首圖是直式的，所以有一條
 `[data-deck="avatar"] .deck-card img { aspect-ratio:1429/795 }` 把它鎖成橫幅，
@@ -152,4 +152,4 @@ PNG 合計約 1.5MB，WebP（quality 90，文字仍清楚）約 0.5MB。
 
 換圖或加圖時重新產 WebP：
 
-    python -c "from PIL import Image;Image.open('assets/projects/stentor01.png').save('assets/projects/stentor01.webp','WEBP',quality=90,method=6)"
+    python -c "from PIL import Image;Image.open('assets/projects/stentor/stentor01.png').save('assets/projects/stentor/stentor01.webp','WEBP',quality=90,method=6)"
